@@ -1,5 +1,6 @@
 'use client';
-import React, { useState, useEffect, useTransition } from 'react';
+import React, { useState, useEffect, useRef, useTransition } from 'react';
+import { createPortal } from 'react-dom';
 import { locales, Locale, defaultLocale } from '@/i18n/routing';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
@@ -43,11 +44,29 @@ const LANGUAGE_SELECTOR_ID = 'language-selector';
 
 export default function LanguageSelector() {
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPosition, setMenuPosition] = useState({ top: 0, right: 0 });
+  const [mounted, setMounted] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const selectedLanguage = useLocale() as Locale;
   const [isPending, startTransition] = useTransition();
   const t = useTranslations('navbar.Header');
   const router = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleOpen = () => {
+    if (!isOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setMenuPosition({
+        top: rect.bottom + 8,
+        right: window.innerWidth - rect.right,
+      });
+    }
+    setIsOpen((prev) => !prev);
+  };
 
   console.log('Current locale:', selectedLanguage);
 
@@ -102,7 +121,8 @@ export default function LanguageSelector() {
     >
       <div className="relative inline-block text-left">
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          ref={buttonRef}
+          onClick={toggleOpen}
           type="button"
           className="inline-flex items-center justify-center w-full rounded-md shadow-sm px-2 py-1 bg-white text-black text-xs font-medium hover:bg-gray-50 focus:ring-0"
           aria-haspopup="true"
@@ -149,33 +169,37 @@ export default function LanguageSelector() {
             />
           </svg>
         </button>
-        {isOpen && (
-          <div
-            className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white   focus:outline-none"
-            role="menu"
-            aria-orientation="vertical"
-            aria-labelledby="menu-button"
-            tabIndex={-1}
-          >
-            <div className="py-1" role="none">
-              {locales.map((locale) => (
-                <button
-                  key={locale}
-                  className={clsx(
-                    'w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center',
-                    locale === selectedLanguage ? 'text-[#1469E8] font-medium' : 'text-black'
-                  )}
-                  onClick={() => handleLanguageChange(locale)}
-                  role="menuitem"
-                  tabIndex={-1}
-                >
-                  <FlagIcon countryCode={locale} />
-                  <span className="ml-2">{t('locale-switcher.locale', { locale })}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        {isOpen &&
+          mounted &&
+          createPortal(
+            <div
+              className="fixed z-50 w-48 rounded-md shadow-lg bg-white focus:outline-none"
+              style={{ top: menuPosition.top, right: menuPosition.right }}
+              role="menu"
+              aria-orientation="vertical"
+              aria-labelledby="menu-button"
+              tabIndex={-1}
+            >
+              <div className="py-1" role="none">
+                {locales.map((locale) => (
+                  <button
+                    key={locale}
+                    className={clsx(
+                      'w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center',
+                      locale === selectedLanguage ? 'text-[#1469E8] font-medium' : 'text-black'
+                    )}
+                    onClick={() => handleLanguageChange(locale)}
+                    role="menuitem"
+                    tabIndex={-1}
+                  >
+                    <FlagIcon countryCode={locale} />
+                    <span className="ml-2">{t('locale-switcher.locale', { locale })}</span>
+                  </button>
+                ))}
+              </div>
+            </div>,
+            document.body
+          )}
       </div>
     </div>
   );
