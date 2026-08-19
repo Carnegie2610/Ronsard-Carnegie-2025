@@ -1,4 +1,5 @@
 import { Mail, Linkedin, MessageCircle, Twitter } from "lucide-react";
+import ContactForm from "@/components/organisms/ContactForm";
 
 const contactChannels = [
   {
@@ -64,47 +65,7 @@ export default function ContactPage() {
           ))}
         </div>
 
-        {/* Dummy contact form */}
-        <form className="flex flex-col gap-6 p-8 rounded-[2rem] border border-border/40 bg-card">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="name" className="font-body text-sm font-medium text-foreground">
-              Name
-            </label>
-            <input
-              id="name"
-              type="text"
-              placeholder="John Doe"
-              className="px-4 py-3 rounded-xl border border-border/50 bg-background/50 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="font-body text-sm font-medium text-foreground">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="john@example.com"
-              className="px-4 py-3 rounded-xl border border-border/50 bg-background/50 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="message" className="font-body text-sm font-medium text-foreground">
-              Message
-            </label>
-            <textarea
-              id="message"
-              rows={5}
-              placeholder="Tell me about your project..."
-              className="px-4 py-3 rounded-xl border border-border/50 bg-background/50 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none"
-            />
-          </div>
-          <button
-            type="button"
-            className="inline-flex items-center justify-center px-8 py-4 rounded-full font-bold bg-primary text-primary-foreground shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300">
-            Send Message
-          </button>
-        </form>
+        <ContactForm />
       </div>
     </div>
   );
