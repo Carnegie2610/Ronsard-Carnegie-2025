@@ -10,7 +10,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, MapPin, Clock, Building, Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail, MapPin, Clock, Building, Github, Linkedin, Twitter, MessageCircle } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -40,11 +40,14 @@ export default function Footer() {
               <a href="https://github.com/RonsardCarnegie" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2.5 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-all duration-300 hover:scale-110">
                 <Github size={18} />
               </a>
-              <a href="#" aria-label="LinkedIn" className="p-2.5 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-all duration-300 hover:scale-110">
+              <a href="https://www.linkedin.com/in/ronsard-carnegie" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2.5 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-all duration-300 hover:scale-110">
                 <Linkedin size={18} />
               </a>
-              <a href="#" aria-label="Twitter" className="p-2.5 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-all duration-300 hover:scale-110">
+              <a href="https://x.com/Carnegie__" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="p-2.5 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-all duration-300 hover:scale-110">
                 <Twitter size={18} />
+              </a>
+              <a href="https://wa.me/237650241086" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2.5 rounded-full border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-all duration-300 hover:scale-110">
+                <MessageCircle size={18} />
               </a>
             </div>
           </div>
@@ -75,7 +78,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-4">
                 <Mail size={18} className="text-primary shrink-0" />
-                <a href="mailto:contact@ronsardcarnegie.com" className="hover:text-white transition-colors">contact@ronsardcarnegie.com</a>
+                <a href="mailto:ronsard44djoumessi@gmail.com" className="hover:text-white transition-colors">ronsard44djoumessi@gmail.com</a>
               </li>
               <li className="flex items-center gap-4">
                 <Building size={18} className="text-primary shrink-0" />
