@@ -28,6 +28,11 @@ Note: `next.config.mjs` sets `typescript: { ignoreBuildErrors: true }`, so `npm 
 - `src/i18n/request.ts` resolves the active locale (param → cookie → default) and manually loads message JSON per namespace from `messages/{locale}/{namespace}.json`. **When adding a new namespace, register it in the `namespaces` array here** — files existing in `messages/` are not picked up automatically. Currently only `projects`, `footer`, `navbar` are active; `about`, `articles`, `education`, `contact` namespaces are commented out even though matching pages exist.
 - Translation files live in `messages/{locale}/*.json`, one file per namespace/content area.
 
+### Blog (articles)
+- Each post is a Markdown file in `content/articles/`; the filename is the slug (`/articles/{slug}`). Required frontmatter: `title`, `excerpt`, `date` (`YYYY-MM-DD`), `tag`. Optional `draft: true` shows the post in dev only.
+- `src/lib/articles.ts` loads and sorts posts and computes read time (server-only, uses `fs`). `ArticleBody` renders the Markdown.
+- The home page shows the two newest posts. Posts are English-only; there are no per-locale versions.
+
 ### Components — Atomic Design
 `src/components/` is organized by atomic design tier:
 - `atoms/` — smallest building blocks (e.g. `navItem.tsx`, `footerItems.tsx`)

@@ -31,6 +31,8 @@ import {
 	SiRedis,
 } from "react-icons/si";
 import { projects } from "@/lib/projects-data";
+import { getArticles } from "@/lib/articles";
+import ArticleCard from "@/components/organisms/ArticleCard";
 import ProjectCard from "@/components/organisms/ProjectCard";
 import TestimonialsCarousel from "@/components/organisms/TestimonialsCarousel";
 
@@ -39,6 +41,8 @@ import TestimonialsCarousel from "@/components/organisms/TestimonialsCarousel";
 // ...
 
 const HomePage = () => {
+	const latestArticles = getArticles().slice(0, 2);
+
 	return (
 		<div className="flex flex-col w-full h-full pb-10">
 			{/* Hero Container */}
@@ -437,6 +441,37 @@ const HomePage = () => {
 					</Link>
 				</div>
 			</section>
+
+			{/* Latest Articles */}
+			{latestArticles.length > 0 && (
+				<section className="w-full py-24 max-w-6xl mx-auto border-t border-border/40">
+					<div className="flex items-center gap-4 text-primary text-sm sm:text-base font-mono font-semibold tracking-[0.2em] uppercase mb-6">
+						<div className="w-12 h-[2px] bg-primary"></div>
+						<span>Blog</span>
+					</div>
+
+					<div className="mb-16">
+						<h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight">
+							Latest Articles
+						</h2>
+						<div className="w-20 h-1.5 bg-primary rounded-full mt-6"></div>
+					</div>
+
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+						{latestArticles.map((article) => (
+							<ArticleCard key={article.slug} article={article} />
+						))}
+					</div>
+
+					<div className="flex justify-center mt-16">
+						<Link
+							href="/articles"
+							className="px-6 py-3 rounded-full border border-primary/30 text-primary hover:bg-primary hover:text-white transition-all duration-300 font-bold text-sm tracking-wide">
+							View All Articles
+						</Link>
+					</div>
+				</section>
+			)}
 
 			{/* Testimonials */}
 			<section className="w-full py-24 max-w-6xl mx-auto border-t border-border/40">

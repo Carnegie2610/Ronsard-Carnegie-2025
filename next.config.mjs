@@ -11,6 +11,10 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Articles are read from disk at request time, so ship them with the server bundle
+  outputFileTracingIncludes: {
+    '/**': ['./content/articles/**/*'],
+  },
 
 };
 
