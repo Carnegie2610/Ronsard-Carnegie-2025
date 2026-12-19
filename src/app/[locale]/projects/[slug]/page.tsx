@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { projects, getProjectBySlug } from "@/lib/projects-data";
+import { getProjectBySlug } from "@/lib/projects-data";
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
+// No generateStaticParams: the locale is read from cookies in src/i18n/request.ts,
+// so a prerendered route fails at runtime ("changed from static to dynamic").
 
 export default async function ProjectDetailPage({
   params,
